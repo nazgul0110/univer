@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">👨‍💼 Админ панель</h3>
+
+
+<div class="mb-4 d-flex gap-2">
+    <a href="/admin/students" class="btn btn-primary">
+        👩‍🎓 Студенты
+    </a>
+</div>
+
+
+<div class="card p-4 mb-4 shadow-sm">
+    <h5>➕ Добавить преподавателя</h5>
+
+    <form method="POST" action="/add_teacher">
+
+        <input name="name" class="form-control mb-2" placeholder="Введите имя преподавателя" required>
+
+        <input name="email" class="form-control mb-2" placeholder="Введите email" required>
+
+        <input name="password" type="password" class="form-control mb-3" placeholder="Введите пароль" required>
+
+        <button class="btn btn-success w-100">Добавить</button>
+
+    </form>
+</div>
+<div class="card p-4 mb-4 shadow-sm">
+
+<h5>📚 Добавить предмет</h5>
+
+<form method="POST" action="/add_subject">
+
+    <input name="name"
+           class="form-control mb-2"
+           placeholder="Название предмета"
+           required>
+
+    <select name="teacher_id"
+            class="form-select mb-3"
+            required>
+
+        <option value="">Выберите преподавателя</option>
+
+        {% for t in teachers %}
+        <option value="{{ t.id }}">{{ t.name }}</option>
+        {% endfor %}
+
+    </select>
+
+    <button class="btn btn-success w-100">
+        ➕ Добавить предмет
+    </button>
+
+</form>
+
+</div>
+<div class="card p-4 mb-4 shadow-sm">
+
+<h5>🔗 Назначить студента на предмет</h5>
+
+<form method="POST" action="/enroll_student">
+
+    <label>Студент</label>
+    <select name="student_id" class="form-select mb-2" required>
+        <option value="">Выберите студента</option>
+        {% for s in students %}
+        <option value="{{ s.id }}">{{ s.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Предмет</label>
+    <select name="subject_id" class="form-select mb-3" required>
+        <option value="">Выберите предмет</option>
+        {% for sub in subjects %}
+        <option value="{{ sub.id }}">{{ sub.name }}</option>
+        {% endfor %}
+    </select>
+
+    <button class="btn btn-primary w-100">
+        ✔ Назначить
+    </button>
+
+</form>
+
+</div>
+
+<div class="card p-4 mb-4 shadow-sm">
+    <h5>🔗 Назначить студента</h5>
+
+    <form method="POST" action="/assign_student_teacher">
+
+        <label>Студент</label>
+        <select name="student_id" class="form-select mb-2">
+            {% for s in students %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Преподаватель</label>
+        <select name="teacher_id" class="form-select mb-3">
+            {% for t in teachers %}
+                <option value="{{ t.id }}">{{ t.name }}</option>
+            {% endfor %}
+        </select>
+
+        <button class="btn btn-primary w-100">Назначить</button>
+    </form>
+</div>
+
+<!-- ПОЛЬЗОВАТЕЛИ -->
+<div class="card p-4 shadow-sm">
+
+<h5>👥 Пользователи</h5>
+
+<table class="table table-hover">
+
+<thead>
+<tr>
+    <th>Имя</th>
+    <th>Email</th>
+    <th>Роль</th>
+    <th>Пароль</th>
+    <th>Удалить</th>
+</tr>
+</thead>
+
+<tbody>
+{% for u in users %}
+<tr>
+
+<td>{{ u.name }}</td>
+<td>{{ u.email }}</td>
+<td>{{ u.role }}</td>
+
+<td>
+<form method="POST" action="/update_password">
+    <input type="hidden" name="user_id" value="{{ u.id }}">
+    <input name="new_password" class="form-control form-control-sm" placeholder="Новый пароль">
+    <button class="btn btn-warning btn-sm mt-1">Изм</button>
+</form>
+</td>
+
+<td>
+<a href="/delete_user/{{ u.id }}"
+   class="btn btn-danger btn-sm"
+   onclick="return confirm('Удалить пользователя?')">
+   Удалить
+</a>
+</td>
+
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

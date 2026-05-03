@@ -1,0 +1,8 @@
+body {
+    background: linear-gradient(135deg, #56b0ba, #a24b83);
+    color: rgb(255, 249, 238);
+}
+
+.card {
+    border-radius: 20px;
+}
